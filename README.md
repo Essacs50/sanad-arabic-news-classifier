@@ -18,14 +18,14 @@ On the 1,400 test articles, which neither model saw during training or model sel
 | Plain NN (embedding + dense) | **94.00%** | 94.18% | 94.00% | 94.02% | 1,289,351 | 0.14 min |
 | LSTM | 91.71% | 91.92% | 91.71% | 91.74% | 1,380,359 | 2.25 min |
 
-![Accuracy, precision, recall and F1 for both models](figures/comparison_metrics.png)
+![Accuracy, precision, recall and F1 for both models](comparison_metrics.png)
 
 The plain network is ahead on every metric, and on six of the seven classes. The gap is 2.29 points.
 The report explains why: topic is carried by vocabulary, not by word order, so averaging word vectors
 captures most of the signal, while the LSTM pays for order in parameters and in optimisation difficulty
 and gets nothing back on a task that does not need it.
 
-![Confusion matrices for both models](figures/confusion_matrices.png)
+![Confusion matrices for both models](confusion_matrices.png)
 
 Both models fail in the same places: Finance read as Tech (a technology company's earnings report reads
 like both), and Culture confused with Religion in both directions.
@@ -48,7 +48,7 @@ limits. Setting `MAX_PER_CLASS = None` in the config cell uses all 45,500 with n
 | `03_Comparison.ipynb` | Reads both result files and builds the comparison table, the metric chart, the two confusion matrices and the per-class table. |
 | `DL_Project_Report.pdf` | The written report: dataset, preprocessing, both architectures, results, per-class analysis, discussion, limitations. |
 | `DL_Project_Slides.pdf` | The presentation. |
-| `figures/` | The comparison chart and the two confusion matrices, as they appear in the report. |
+| `comparison_metrics.png`, `confusion_matrices.png` | The comparison chart and the two confusion matrices, as they appear in the report. |
 
 ## Run it in Colab
 
